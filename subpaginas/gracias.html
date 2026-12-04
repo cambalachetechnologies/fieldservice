@@ -3,90 +3,181 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>¡Gracias por Registrarte! - Encuentro de Líderes</title>
+    <title>¡Tu lugar está confirmado! · Workshop IA 16 de diciembre</title>
+    <meta name="robots" content="noindex">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --sf-blue: #00A1E0; /* Azul Salesforce */
+        :root{
+            --ink:#0a1628; --ink-2:#0f2038; --steel:#1b3a5c;
+            --sky:#2ec5ff; --sky-deep:#009ad9; --amber:#ffb020;
+            --line:rgba(46,197,255,.18);
         }
-        .sf-blue-bg {
-            background-color: var(--sf-blue) !important;
-        }
-        .sf-blue-text {
-            color: var(--sf-blue) !important;
-        }
-        /* Estilo para la sección central tipo Jumbotron/Hero */
-        .thank-you-hero {
-            min-height: 80vh; /* Ocupa gran parte de la pantalla */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f8f9fa; /* Fondo gris claro para un look limpio */
-        }
-        .sf-card-shadow {
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-            border: none;
-        }
-        .btn-sf {
-            background-color: var(--sf-blue);
-            color: #fff;
-            border: none;
-            font-weight: 600;
-            transition: all .2s ease;
-        }
-        .btn-sf:hover {
-            background-color: #0086bd;
-            color: #fff;
+        body{font-family:'Inter',sans-serif;background:var(--ink);color:#fff;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+        h1,h2,h3,.display-font{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+        .nav-bar{background:rgba(10,22,40,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+        .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 12px var(--sky);display:inline-block}
+        .nav-logos{display:flex;align-items:center;gap:10px}
+        .nav-logos .nav-sep{width:1px;height:22px;background:rgba(46,197,255,.3)}
+        .nav-logos img{height:28px;width:auto;filter:brightness(0) invert(1);opacity:.85}
+
+        main{flex:1;position:relative;display:flex;align-items:center;
+            background:radial-gradient(900px 500px at 80% -10%,rgba(46,197,255,.20),transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 50%,var(--steel) 140%)}
+        .bg-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.45}
+        .route{fill:none;stroke:var(--sky);stroke-width:2;stroke-dasharray:8 10;animation:dash 6s linear infinite}
+        .route.r2{stroke:var(--amber);animation-duration:9s}
+        @keyframes dash{to{stroke-dashoffset:-180}}
+
+        /* Check animado */
+        .check{width:96px;height:96px;margin:0 auto 1.6rem;display:block}
+        .check .c{fill:none;stroke:var(--sky);stroke-width:4;stroke-dasharray:290;stroke-dashoffset:290;animation:draw .9s ease forwards}
+        .check .t{fill:none;stroke:var(--amber);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .8s ease forwards}
+        .check .halo{fill:var(--sky);opacity:0;transform-origin:center;transform-box:fill-box;animation:halo 1.4s 1.1s ease-out}
+        @keyframes draw{to{stroke-dashoffset:0}}
+        @keyframes halo{0%{opacity:.35;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+
+        .up{opacity:0;transform:translateY(18px);animation:up .7s ease forwards}
+        .up.d1{animation-delay:1s}.up.d2{animation-delay:1.2s}.up.d3{animation-delay:1.4s}.up.d4{animation-delay:1.6s}
+        @keyframes up{to{opacity:1;transform:none}}
+
+        h1{font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05}
+        .lead-sub{font-family:'Sora',sans-serif;font-weight:300;color:#bcd4ec;font-size:clamp(1.05rem,2vw,1.3rem)}
+        .when{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;border:1px solid var(--line);background:rgba(46,197,255,.06);border-radius:999px;padding:.6rem 1.4rem;font-weight:500;color:#bfe8fb}
+
+        .step{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:1.4rem;height:100%;text-align:left;transition:transform .3s ease,border-color .3s ease}
+        .step:hover{transform:translateY(-4px);border-color:var(--sky)}
+        .step .n{font-family:'Sora',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.1em;color:var(--amber)}
+        .step h3{font-size:1.05rem;font-weight:700;margin:.4rem 0 .3rem}
+        .step p{color:#9fb6cf;font-size:.92rem;margin:0 0 .9rem}
+        .step svg{width:30px;height:30px;color:var(--sky)}
+        .btn-sky{background:var(--sky);border:none;color:var(--ink);font-weight:600;border-radius:10px;transition:all .25s ease}
+        .btn-sky:hover{background:#5ad4ff;color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,197,255,.35)}
+        .btn-line{border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;font-weight:500;background:transparent}
+        .btn-line:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06)}
+        .btn-sm-pad{padding:.5rem .9rem;font-size:.88rem}
+        .copied{font-size:.82rem;color:#3ddc97;opacity:0;transition:opacity .3s}
+        .copied.on{opacity:1}
+        footer{background:var(--ink);color:#7e93a8;border-top:1px solid var(--line)}
+        @media (prefers-reduced-motion: reduce){
+            *,*::before,*::after{animation:none !important;transition:none !important}
+            .up{opacity:1;transform:none}
+            .check .c,.check .t{stroke-dashoffset:0}
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-light bg-light border-bottom">
-        <div class="container">
-            <a class="navbar-brand text-secondary" href="#">
-                <span class="sf-blue-text fw-bold">ENCUENTRO DE LÍDERES</span> | Consumo Masivo
-            </a>
+<nav class="navbar nav-bar py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-white fw-semibold" href="../index.html">
+            <span class="brand-dot"></span><span class="display-font" style="font-size:1.05rem;">Workshop IA</span>
+        </a>
+        <div class="nav-logos d-none d-sm-flex">
+            <img src="../img/logopartner.png" alt="Salesforce Partner"><div class="nav-sep"></div><img src="../img/logoctech.png" alt="Cambalache Technologies">
         </div>
-    </nav>
-    <main class="thank-you-hero">
-        <div class="container text-center">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="card p-5 sf-card-shadow">
-                        <i class="bi bi-check-circle-fill display-1 sf-blue-text mb-4"></i>
-                        <h1 class="display-5 fw-bold sf-blue-text mb-3">
-                            ¡Gracias por confirmar tu lugar!
-                        </h1>
+    </div>
+</nav>
 
-                        <p class="lead">
-                            Registramos tu inscripción al encuentro de líderes de Consumo Masivo, un espacio para compartir los desafíos de la industria y conversar sobre el rol de la inteligencia artificial en el negocio.
-                        </p>
+<main>
+    <svg class="bg-map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="route" d="M-20 520 C 180 470, 260 360, 420 380 S 640 520, 760 420 S 980 200, 1220 240"/>
+        <path class="route r2" d="M-20 140 C 200 200, 300 120, 470 170 S 720 330, 900 300 S 1100 120, 1220 110"/>
+    </svg>
+    <div class="container py-5 position-relative text-center">
+        <svg class="check" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="halo" cx="50" cy="50" r="46"/>
+            <circle class="c" cx="50" cy="50" r="46"/>
+            <path class="t" d="M30 52 44 66 71 37"/>
+        </svg>
 
-                        <hr class="my-4">
+        <h1 class="mb-3 up d1">¡Tu lugar está confirmado!</h1>
+        <p class="lead-sub mx-auto mb-3 up d2" style="max-width:34em;">Nos vemos en el workshop <strong style="color:#fff;font-weight:600;">Cómo hacer que la IA trabaje a tu favor</strong>.</p>
+        <p class="mx-auto mb-4 up d2" style="max-width:34em;color:#3ddc97;font-weight:500;">Si estás viendo esta página, tu inscripción quedó registrada. No hace falta que te anotes de nuevo.</p>
+        <div class="when mb-5 up d2">
+            <span>📅 Miércoles 16 de diciembre</span><span>🕙 10:00 hs (ARG)</span><span>💻 Online, en vivo</span>
+        </div>
 
-                        <div class="alert alert-info border-0" role="alert">
-                            <h4 class="alert-heading fw-bold">Próximos pasos importantes</h4>
-                            <p class="mb-0">
-                                En las próximas horas te va a llegar un correo confirmando la cita del encuentro.
-                            </p>
-                        </div>
-
-                        <div class="mt-4">
-                            <a href="../index.html" class="btn btn-sf btn-lg px-5">
-                                <i class="bi bi-arrow-left-circle me-2"></i> Volver al Inicio
-                            </a>
-                        </div>
+        <div class="row g-3 justify-content-center mx-auto up d3" style="max-width:980px;">
+            <div class="col-md-4">
+                <div class="step">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+                    <div class="n mt-2">01</div>
+                    <h3>Agendalo ahora</h3>
+                    <p>Así no se te pasa entre los cierres de fin de año.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sky btn-sm-pad" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+                        <a class="btn btn-line btn-sm-pad" id="ics" download="workshop-ia-16-12.ics">Outlook / iCal</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+                    <div class="n mt-2">02</div>
+                    <h3>El link llega por correo</h3>
+                    <p>Puede tardar algunas horas. Si mañana no lo ves, revisá spam o promociones.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8v6M14 11h6"/></svg>
+                    <div class="n mt-2">03</div>
+                    <h3>Sumá a tu equipo</h3>
+                    <p>Pasale la invitación a un colega de operaciones, mantenimiento o despacho: el diagnóstico rinde más si lo hacen juntos.</p>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <button type="button" class="btn btn-line btn-sm-pad" id="copy">Copiar link</button>
+                        <a class="btn btn-line btn-sm-pad" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+                        <span class="copied" id="copied">¡Copiado!</span>
                     </div>
                 </div>
             </div>
         </div>
-    </main>
-    <footer class="sf-blue-bg text-white py-3">
-        <div class="container text-center">
-            <p class="mb-0 small">&copy; 2026 Agentes de IA para Consumo Masivo con Agentforce por Cambalache Technologies.</p>
+
+        <div class="mt-5 up d4">
+            <a href="../index.html" class="btn btn-line px-4 py-2">Volver al inicio</a>
         </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+</main>
+
+<footer class="py-3">
+    <div class="container text-center"><p class="mb-0 small">© 2026 Cambalache Technologies · Salesforce Field Service y Agentforce</p></div>
+</footer>
+
+<script>
+    // Datos del evento (10:00 a 11:15 hs ARG = 13:00 a 14:15 UTC)
+    const EVENTO = {
+        titulo: 'Workshop: Cómo hacer que la IA trabaje a tu favor',
+        detalle: 'Workshop online de Cambalache Technologies: funciones de IA para tu operación en campo, 7 demos en vivo y el diagnóstico de tu empresa. El link de acceso te llega por correo.',
+        inicio: '20261216T130000Z',
+        fin: '20261216T141500Z'
+    };
+    // Link de la landing para compartir (se calcula desde esta página)
+    const LANDING = new URL('../index.html', location.href).href.replace(/index\.html$/, '');
+
+    document.getElementById('gcal').href =
+        'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        '&text=' + encodeURIComponent(EVENTO.titulo) +
+        '&dates=' + EVENTO.inicio + '/' + EVENTO.fin +
+        '&details=' + encodeURIComponent(EVENTO.detalle + '\n\n' + LANDING);
+
+    const ics = [
+        'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cambalache Technologies//Workshop IA//ES','BEGIN:VEVENT',
+        'UID:workshop-ia-20261216@cambalachetechnologies','DTSTAMP:20261201T000000Z',
+        'DTSTART:' + EVENTO.inicio,'DTEND:' + EVENTO.fin,
+        'SUMMARY:' + EVENTO.titulo,'DESCRIPTION:' + EVENTO.detalle.replace(/,/g,'\\,'),
+        'URL:' + LANDING,
+        'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Recordatorio','END:VALARM',
+        'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    document.getElementById('ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+
+    const msg = 'Me anoté a este workshop online sobre IA para operaciones en campo, el 16/12 a las 10 hs. ¿Te sumás? ' + LANDING;
+    document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    document.getElementById('copy').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(LANDING); }
+        catch (e) { const t = document.createElement('textarea'); t.value = LANDING; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+        const c = document.getElementById('copied'); c.classList.add('on'); setTimeout(() => c.classList.remove('on'), 2000);
+    });
+</script>
 </body>
 </html>
