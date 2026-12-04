@@ -58,6 +58,18 @@
         .btn-sm-pad{padding:.5rem .9rem;font-size:.88rem}
         .copied{font-size:.82rem;color:#3ddc97;opacity:0;transition:opacity .3s}
         .copied.on{opacity:1}
+
+        /* HORARIOS POR PAÍS */
+        .tz{text-align:left;max-width:760px;margin:0 auto 3rem;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.6rem;color:#fff}
+        .tz .lbl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin:0 0 .9rem}
+        .tz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+        .tz-item{display:flex;align-items:baseline;gap:.7rem;padding:.6rem .8rem;border-radius:10px;background:rgba(46,197,255,.06)}
+        .tz-item b{font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem;color:#fff;min-width:3.2rem}
+        .tz-item span{color:#bcd4ec;font-size:.9rem;line-height:1.25}
+        .tz-item.main{background:rgba(255,176,32,.14)}
+        .tz-item.main b{color:var(--amber)}
+        .tz-local{margin:.9rem 0 0;font-size:.9rem;color:#9fb6cf}
+        .tz-local strong{color:#fff}
         footer{background:var(--ink);color:#7e93a8;border-top:1px solid var(--line)}
         @media (prefers-reduced-motion: reduce){
             *,*::before,*::after{animation:none !important;transition:none !important}
@@ -93,8 +105,19 @@
         <h1 class="mb-3 up d1">¡Tu lugar está confirmado!</h1>
         <p class="lead-sub mx-auto mb-3 up d2" style="max-width:34em;">Nos vemos en el workshop <strong style="color:#fff;font-weight:600;">Cómo hacer que la IA trabaje a tu favor</strong>.</p>
         <p class="mx-auto mb-4 up d2" style="max-width:34em;color:#3ddc97;font-weight:500;">Si estás viendo esta página, tu inscripción quedó registrada. No hace falta que te anotes de nuevo.</p>
-        <div class="when mb-5 up d2">
-            <span>📅 Miércoles 16 de diciembre</span><span>🕙 10:00 hs (ARG)</span><span>💻 Online, en vivo</span>
+        <div class="when mb-4 up d2">
+            <span>📅 Miércoles 16 de diciembre</span><span>🕛 12:00 hs (ARG)</span><span>💻 Online, en vivo</span>
+        </div>
+
+        <div class="tz up d3">
+            <p class="lbl">Horario en tu país</p>
+            <div class="tz-grid">
+                <div class="tz-item main"><b>12:00</b><span>Argentina · Chile</span></div>
+                <div class="tz-item"><b>11:00</b><span>República Dominicana</span></div>
+                <div class="tz-item"><b>10:00</b><span>Colombia · Ecuador · Perú</span></div>
+                <div class="tz-item"><b>09:00</b><span>México (CDMX)</span></div>
+            </div>
+            <p class="tz-local" id="tz-local" hidden></p>
         </div>
 
         <div class="row g-3 justify-content-center mx-auto up d3" style="max-width:760px;">
@@ -132,10 +155,22 @@
 </footer>
 
 <script>
+
+    // Hora del evento en la zona horaria de quien visita la página
+    (function(){
+        try{
+            const inicio = new Date("2026-12-16T15:00:00Z");
+            const hora = inicio.toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit', hour12:false});
+            const el = document.getElementById('tz-local');
+            el.innerHTML = 'En tu zona horaria: <strong>' + hora + ' hs</strong>';
+            el.hidden = false;
+        }catch(e){}
+    })();
+
     // Link de la landing para compartir (se calcula desde esta página)
     const LANDING = new URL('../index.html', location.href).href.replace(/index\.html$/, '');
 
-    const msg = 'Me anoté a este workshop online sobre IA para operaciones en campo, el 16/12 a las 10 hs. ¿Te sumás? ' + LANDING;
+    const msg = 'Me anoté a este workshop online sobre IA para operaciones en campo, el 16/12 a las 12 hs de Argentina. ¿Te sumás? ' + LANDING;
     document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     document.getElementById('copy').addEventListener('click', async () => {
         try { await navigator.clipboard.writeText(LANDING); }
